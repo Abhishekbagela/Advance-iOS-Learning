@@ -7,7 +7,7 @@
 
 import Foundation
 
-class InsertionShortDemo {
+extension Shorting {
     
     // array = [3,5,1,2,8,6,3]
     
@@ -42,12 +42,12 @@ class InsertionShortDemo {
 
 // Insertion short practise - friday 20
 
-class Practise {
+extension Shorting {
     // Time and Space complexity
     // Time - o(n2) # it loops twice one for element iterate another for comparison
     // Space - o(n) #Because it uses in-place shorting do not create any new array just swap values
     
-    func insertionShort(_ array: inout [Int]) {
+    func insertionShort2(_ array: inout [Int]) {
         
         // step 1 - check array not null
         if array.isEmpty { return }

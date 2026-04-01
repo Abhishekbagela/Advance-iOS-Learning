@@ -9,12 +9,13 @@ import Foundation
 
 protocol API {
     func getMovies(_ completion: @escaping (Result<[Movie], Error>) -> Void)
+    func getMovieDetail(_ completion: @escaping (Result<Movie, Error>) -> Void)
 }
 
 struct APIClient: API {
     
     func getMovies(_ completion: @escaping (Result<[Movie], Error>) -> Void) {
-        let str = "https://my-json-server.typicode.com/horizon-code-academy/fake-movies-api/movies"
+        let str = "https://jsonfakery.com/movies/paginated"
         
         let url = URLRequest(url: URL(string: str)!)
         
@@ -41,6 +42,34 @@ struct APIClient: API {
         task.resume()
     }
     
+    func getMovieDetail(_ completion: @escaping (Result<Movie, Error>) -> Void) {
+        let str = "https://jsonfakery.com/movies/paginated"
+        
+        let url = URLRequest(url: URL(string: str)!)
+        
+        let task = URLSession.shared.dataTask(with: url) { data, _, error in
+            if let error = error {
+                completion(.failure(error))
+                return
+            }
+            
+            guard let data = data else {
+                completion(.failure(APIError.dataNotFound))
+                return
+            }
+            
+            do {
+                let decodedData = try Utility.decoder.decode(Movie.self, from: data)
+                
+                completion(.success(decodedData))
+            } catch {
+                completion(.failure(DataError.dataDecodingError))
+            }
+        }
+        
+        task.resume()
+    }
+    
 }
 
 enum APIError: String, Error {
@@ -56,4 +85,8 @@ struct APIClientMock: API {
         
     }
     
+    
+    func getMovieDetail(_ completion: @escaping (Result<Movie, Error>) -> Void) {
+        
+    }
 }

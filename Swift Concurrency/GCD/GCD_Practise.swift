@@ -57,6 +57,34 @@ class GCDPractise {
         DispatchQueue.global(qos: .unspecified).sync {
             print("global sync")
         }
+        
+        // Priority
+        
+        // 1. Highest -
+        DispatchQueue.global(qos: .userInteractive).async {
+            print("Highest qos .userInteractive")
+        }
+        
+        // 2. High -
+        DispatchQueue.global(qos: .userInitiated).async {
+            print("High qos .userInitiated")
+        }
+        
+        // 3. Medium -
+        DispatchQueue.global(qos: .default).async {
+            print("Medium qos .default")
+        }
+        
+        // 4. Low -
+        DispatchQueue.global(qos: .utility).async {
+            print("Low qos .utility")
+        }
+        
+        // 5. Lowest -
+        DispatchQueue.global(qos: .background).async {
+            print("Lowest qos .background")
+        }
+        
     }
     
     

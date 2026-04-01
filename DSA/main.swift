@@ -61,13 +61,13 @@ let array3 = [""]
 //print(output)
 
 
-var arrrr = [32,4,53,23,56,21,23,4,52,5]
+//var arrrr = [32,4,53,23,56,21,23,4,52,5]
 //var arrrr = [9,8,7,6,5,4,3,2,1]
 //selectionShort(array: &arrrr)
 //bubbleShort(array: &arrrr)
-let p = Practise()
-p.insertionShort(&arrrr)
-print(arrrr)
+//let p = Practise()
+//p.insertionShort(&arrrr)
+//print(arrrr)
 
 //var nums = [-1,-2,-3,-4,-5] // Sorted: -5,-4,-3,-2,-1 - 0,2
 //var target = -8
@@ -108,3 +108,19 @@ print(arrrr)
 //let array9 = [1,2,3]
 //print(HashingQuestions.findTheHighestFrequencyOfElements(array9))
 //print(HashingQuestions.reverseArray(a: array9))
+
+
+//MARK: SEARCHING
+
+let even = [2,3,4,6,8,90]
+let odd = [3,7,11,13,17,21]
+let new = [5,7,7,8,8,10]
+//let result = BinarySearchExample.binarySearch(even, searchItem: 4)
+//let result = BinarySearchQuestions().findFirstAndLastOccu(array: new, target: 8)
+//let result = BinarySearchQuestions().findTotalNumberOfOccu(odd, 11)
+//print("result: \(result)")
+
+//let t = Shorting().findMissingNumber(array: [2,1,0,4,5], sizeOfArray: 5)
+let v = [1,4,2,5]
+let t = ArrayQuestions().findMissingElements(v)
+print("Missing Number: \(t)")

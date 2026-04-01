@@ -11,17 +11,17 @@ import Combine
 
 class MoviesViewController: UIViewController {
         
-    private var viewModel: MoviesViewModel// = MoviesViewModel()
-    init?(coder: NSCoder, viewModel: MoviesViewModel) {
-        self.viewModel = viewModel
-        super.init(coder: coder)
+    private var viewModel: MoviesViewModel = MoviesViewModel()
+//    init?(coder: NSCoder, viewModel: MoviesViewModel) {
+//        self.viewModel = viewModel
+//        super.init(coder: coder)
 //        super.init(nibName: nil, bundle: nil)
-    }
+//    }
     
     // This will now crash if called automatically by UIKit
-    required init?(coder: NSCoder) {
-        fatalError("You must use init(coder:viewModel:) to initialize this view controller.")
-    }
+//    required init?(coder: NSCoder) {
+//        fatalError("You must use init(coder:viewModel:) to initialize this view controller.")
+//    }
     
     @IBOutlet weak var tableView: UITableView!
     
@@ -46,7 +46,6 @@ class MoviesViewController: UIViewController {
 extension MoviesViewController: UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        print("xcxcxc numberOfRowsInSection")
         return viewModel.movies.count
     }
     
@@ -54,7 +53,6 @@ extension MoviesViewController: UITableViewDataSource {
 
         //First get the reusable cell
         // dequeueReusableCell it will create new cells only which required to display on UI, after that when user scroll it uses the cell which off scrolled from UI. and saves memory by reusing cells.
-        print("xcxcxc cellForRowAt")
         let cell = tableView.dequeueReusableCell(
             withIdentifier: "MovieCell",
             for: indexPath
@@ -63,8 +61,8 @@ extension MoviesViewController: UITableViewDataSource {
         // indexPath.row give a index of that row to access the cell and set data to that cell only.
         
         let movie = viewModel.movies[indexPath.row]
-        cell.title.text = movie.title
-        cell.year.text = movie.year
+        cell.name.text = movie.name
+        cell.popularity.text = movie.popularity
         
         return cell
     }

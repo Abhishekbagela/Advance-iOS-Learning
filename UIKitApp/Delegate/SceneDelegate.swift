@@ -16,25 +16,28 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-        guard let windowScene = (scene as? UIWindowScene) else { return }
+
         
-        let storyboard = UIStoryboard(name: "Main", bundle: nil)
-        let viewModel = AppDependency().movieViewModel
+        guard let _ = (scene as? UIWindowScene) else { return } // windowScene
         
-        let rootVC = storyboard.instantiateViewController(identifier: "MoviesViewController") { coder in
-            MoviesViewController(coder: coder, viewModel: viewModel)
-        }
+//        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+//        let viewModel = AppDependency().movieViewModel
+        
+//        let rootVC = storyboard.instantiateViewController(identifier: "MoviesViewController") { coder in
+//            MoviesViewController(coder: coder, viewModel: viewModel)
+//        }
         
 //        guard let rootVC = rootVC else { return }
         
-        let navVC = UINavigationController(rootViewController: rootVC)
+//        let navVC = UINavigationController(rootViewController: rootVC)
 //        navVC.navigationBar.largeContentTitle = "Upcoming Movies"
 //        navVC.navigationBar.isHidden = false
         
-        let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = navVC
-        self.window = window
-        window.makeKeyAndVisible()
+//        let window = UIWindow(windowScene: windowScene)
+//        window.rootViewController = rootVC
+//        window.rootViewController = navVC
+//        self.window = window
+//        window.makeKeyAndVisible()
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {

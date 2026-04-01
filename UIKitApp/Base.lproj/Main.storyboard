@@ -9,10 +9,10 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
+        <!--Upcoming Movies-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController storyboardIdentifier="MoviesViewController" id="BYZ-38-t0r" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="MoviesViewController" id="BYZ-38-t0r" customClass="MoviesViewController" customModule="UIKitApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -54,8 +54,8 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                         <connections>
-                                            <outlet property="title" destination="jns-g5-gCU" id="v3B-od-nXL"/>
-                                            <outlet property="year" destination="GLv-ND-pgK" id="ZKj-Kt-jHM"/>
+                                            <outlet property="name" destination="jns-g5-gCU" id="v3B-od-nXL"/>
+                                            <outlet property="popularity" destination="GLv-ND-pgK" id="ZKj-Kt-jHM"/>
                                         </connections>
                                     </tableViewCell>
                                 </prototypes>
@@ -70,7 +70,7 @@
                             <constraint firstItem="RLO-N4-ZxI" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="xVS-FB-Wko"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" id="Mo2-dJ-3Ze"/>
+                    <navigationItem key="navigationItem" title="Upcoming Movies" id="Mo2-dJ-3Ze"/>
                     <connections>
                         <outlet property="tableView" destination="RLO-N4-ZxI" id="mOK-Cq-LuU"/>
                     </connections>
@@ -96,6 +96,53 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="TDj-8I-zrY" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="138.1679389312977" y="130.98591549295776"/>
+        </scene>
+        <!--Movie Detail View Controller-->
+        <scene sceneID="I27-eo-gRI">
+            <objects>
+                <viewController id="IZ5-4K-4sX" customClass="MovieDetailViewController" customModule="UIKitApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="4Tp-Ml-2pH">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="rIe-jg-HOa">
+                                <rect key="frame" x="16" y="118" width="363" height="314"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="bCw-hJ-chO">
+                                        <rect key="frame" x="0.0" y="0.0" width="363" height="314"/>
+                                    </imageView>
+                                </subviews>
+                            </stackView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Runtime - " textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ncM-YF-ywX">
+                                <rect key="frame" x="16" y="466" width="361" height="96"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="96" id="WUq-ja-qsl"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="yec-Tr-fzE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="ncM-YF-ywX" firstAttribute="top" secondItem="rIe-jg-HOa" secondAttribute="bottom" constant="34" id="AZA-B8-zLN"/>
+                            <constraint firstItem="rIe-jg-HOa" firstAttribute="top" secondItem="yec-Tr-fzE" secondAttribute="top" id="ZEK-K4-odz"/>
+                            <constraint firstItem="yec-Tr-fzE" firstAttribute="trailing" secondItem="rIe-jg-HOa" secondAttribute="trailing" constant="14" id="il0-IV-eC9"/>
+                            <constraint firstItem="yec-Tr-fzE" firstAttribute="bottom" secondItem="ncM-YF-ywX" secondAttribute="bottom" constant="222" id="me7-Io-H2g"/>
+                            <constraint firstItem="rIe-jg-HOa" firstAttribute="leading" secondItem="ncM-YF-ywX" secondAttribute="leading" id="rSq-yF-Vpr"/>
+                            <constraint firstItem="rIe-jg-HOa" firstAttribute="leading" secondItem="4Tp-Ml-2pH" secondAttribute="leadingMargin" id="sw1-c3-4OH"/>
+                            <constraint firstItem="ncM-YF-ywX" firstAttribute="trailing" secondItem="4Tp-Ml-2pH" secondAttribute="trailingMargin" id="wmC-5o-806"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="image" destination="bCw-hJ-chO" id="guH-d1-nXG"/>
+                        <outlet property="runtime" destination="ncM-YF-ywX" id="els-jr-s3b"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="hFJ-k9-O9Q" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1884.7328244274809" y="130.98591549295776"/>
         </scene>
     </scenes>
     <resources>

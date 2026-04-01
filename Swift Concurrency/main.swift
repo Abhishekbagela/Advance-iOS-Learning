@@ -99,8 +99,10 @@ import Dispatch
 //}
 
 
-//let c = CustomQueue()
+let c = CustomQueue()
 //c.customQueueEx1()
+//c.serialQueue1()
+c.concurrentQueue()
 
 //let source = DispatchSourceDemo()
 //source.dispatchSource()
@@ -112,3 +114,8 @@ import Dispatch
 
 //let workItem = DispatchWorkItemDemo()
 //workItem.demo1()
+
+//MARK: OperationQueue
+
+let op = OperationDemo()
+//op.blockOperationQueue()

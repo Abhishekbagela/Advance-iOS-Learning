@@ -46,6 +46,66 @@ class CustomQueue {
         
 //        try? await Task.sleep(nanoseconds: 1_000_000_000)
     }
+    
+    func serialQueue1() {
+        let queue = DispatchQueue(label: "new.serial.queque")
+//        let semaphore = DispatchSemaphore(value: 1)
+        var name = ""
+        queue.sync {
+            print("task 1")
+            name = "Abhishek Bagela"
+//            Thread.sleep(forTimeInterval: 1.0)
+            
+//            Task {
+//                print("task 1")
+//                try? await Task.sleep(nanoseconds: 1_000_000_000)
+//            }
+        }
+        
+        queue.sync {
+            print("task 2")
+            print(name)
+        }
+        
+    // NOTE: it we don't add the Thread.sleep then we don't see the output on console. because the app or system will not wait to complete the task execution due to its async nature. task finish the execution but because the second task in the queue and not start the execution immediately
+        queue.async {
+            print("async task 1")
+            Thread.sleep(forTimeInterval: 1.0)
+        }
+        
+        queue.async {
+            print("async task 2")
+//            Thread.sleep(forTimeInterval: 1.0)
+        }
+        
+//        Thread.sleep(forTimeInterval: 2.0)
+    }
+    
+    func concurrentQueue() {
+        
+        let queue = DispatchQueue(label: "concurrentQueue", attributes: .concurrent)
+        
+        queue.sync {
+            print("sync task 1")
+            
+        }
+        
+        queue.sync {
+            print("sync task 2")
+//            Thread.sleep(forTimeInterval: 1.0)
+        }
+        
+        queue.async {
+            print("async task 1")
+            Thread.sleep(forTimeInterval: 1.0)
+        }
+        
+        queue.async {
+            print("async task 2")
+        }
+        
+//        Thread.sleep(forTimeInterval: 1.0)
+    }
 }
 
 final class ThreadSafe_CacheManager<Key: Hashable, Value> {

@@ -9,8 +9,8 @@ import UIKit
 
 class MovieCell: UITableViewCell {
 
-    @IBOutlet weak var title: UILabel!
-    @IBOutlet weak var year: UILabel!
+    @IBOutlet weak var name: UILabel!
+    @IBOutlet weak var popularity: UILabel!
     
     override func awakeFromNib() {
         super.awakeFromNib()
