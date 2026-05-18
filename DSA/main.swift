@@ -121,6 +121,105 @@ let new = [5,7,7,8,8,10]
 //print("result: \(result)")
 
 //let t = Shorting().findMissingNumber(array: [2,1,0,4,5], sizeOfArray: 5)
-let v = [1,4,2,5]
-let t = ArrayQuestions().findMissingElements(v)
-print("Missing Number: \(t)")
+//let v = [1,4,2,5]
+//let t = ArrayQuestions().findMissingElements(v)
+//print("Missing Number: \(t)")
+
+var array55 = [2,1,7,3,9,5]
+//Shorting().selectionShort3(&array55)
+//Shorting().mergeShort1(array: &array55, start: 0, end: array55.count - 1)
+//print(array55)
+
+//var str = "hello world, good day"
+//print(StringBasedQuestions().capitalize(str))
+
+//MARK: - String -
+
+//let s = StringBasics()
+//_ = ArrayProblem20()
+
+
+
+//_ = ArrayQuestions("")
+
+//func reverseString(_ str: String) -> String {
+//    if str.isEmpty {
+//        return str
+//    }
+//
+//    var strPart = ""
+//    let last = str.split(separator: " ")
+//    
+//    for i in stride(from: last.count-1, through: 0, by: -1) {
+//        strPart.append(String(last[i] + " "))
+//    }
+//
+//    return strPart
+//}
+
+
+//func reverseString2(_ str: String) -> String {
+//    let words = str.split(separator: " ")
+//    return words.reversed().joined(separator: " ")
+//}
+
+var str = "Hello World"
+//print("Outpute: \(reverseString2(str))")
+//print("Outpute: \(reverseString(str))")
+//StringBasedQuestions.reverseString11(&str)
+//print("Outpute: \(str)")
+//StringBasedQuestions.reverseWordInString(&str)
+//StringBasedQuestions.conversion()
+//print("Outpute: \(str)")
+
+
+
+//_ = ArrayProblem20()
+
+//_ = StringBasedQuestions()
+
+//_ = RemovedDuplicate()
+//_ = ArrayQuestions()
+
+//_ = HashingQuestions()
+
+//let newArr: [Int] = [1,2,9,7,8]
+
+//let o = findSecondLargestOptimised(newArr)
+//let o = findSecondSmallestOptimised(newArr)
+
+//print(o)
+
+
+//var array22 = [3,9,7,1,4]
+//var s = 0
+//var e = array22.count-1
+
+//print("IsArray Array:", checkIsTheArraySorted(array22))
+
+//quickSort(&array22, s, e)
+//quickSort2(array: &array22, start: s, end: e)
+
+//print("IsArray Array:", checkIsTheArraySorted(array22))
+
+
+// Move Zeros to End
+//var array33 = [0,0,3,9,0,7,1,0,4,5]
+//print("Old Array:", array33)
+//ArrayQuestions().moveZerosToEnd(&array33)
+//print("New Array:", array33)
+
+
+// LinkedList
+
+
+let third = Node(data: 3, node: nil)
+let second = Node(data: 2, node: third)
+let first = Node(data: 1, node: second)
+
+let linkedList = LinkedList(node: first)
+linkedList.printLinkedList()
+linkedList.addNode(Node(data: 4))
+linkedList.printLinkedList()
+
+

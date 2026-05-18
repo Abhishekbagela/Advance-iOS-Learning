@@ -69,13 +69,7 @@ extension Shorting {
             }
         }
     }
-    
-    
 }
-
-
-
-
 
 
 

@@ -29,6 +29,35 @@ import Combine
  */
 
 
+//class Order {
+//    var id: String
+//    var product: Product
+//    
+//    init(id: String, product: Product) {
+//        self.id = id
+//        self.product = product
+//    }
+//    
+//    deinit {
+//        print("deinit Order")
+//    }
+//}
+//
+//class Product {
+//    var id: String
+//    var name: String
+//    weak var order: Order? //to break the retain cycle
+//    
+//    init(id: String, name: String) {
+//        self.id = id
+//        self.name = name
+//    }
+//    
+//    deinit {
+//        print("deinit Product")
+//    }
+//}
+
 class Order {
     var id: String
     var product: Product
@@ -38,9 +67,9 @@ class Order {
         self.product = product
     }
     
-    deinit {
-        print("deinit Order")
-    }
+//    deinit {
+//        print("deinit Order")
+//    }
 }
 
 class Product {
@@ -53,19 +82,19 @@ class Product {
         self.name = name
     }
     
-    deinit {
-        print("deinit Product")
-    }
+//    deinit {
+//        print("deinit Product")
+//    }
 }
 
 func testCycle() {
     let p = Product(id: "2", name: "iPhone")
     let p2 = p
-    print("id: \(p2.id), name: \(p2.name)")
+    print("Product: id: \(p2.id), name: \(p2.name)")
     
     let o = Order(id: "1", product: p2)
     p.order = o
-    print("order id: \(o.id), product.id: \(o.product.id), product.name: \(o.product.name)")
+    print("Order id: \(o.id), product.id: \(o.product.id), product.name: \(o.product.name)")
 }
  
 //testCycle()
@@ -126,9 +155,9 @@ class ViewModel {
 //vm.run()
 //vm.printValue(value: 2)
 
-var vm = ViewModel()
-vm.run()
-vm.printValue(value: 9)
+//var vm = ViewModel()
+//vm.run()
+//vm.printValue(value: 9)
 
 //struct UserViewModel {
 //
@@ -142,3 +171,27 @@ vm.printValue(value: 9)
 //
 //var userVM = UserViewModel()
 
+_ = PracticeMemoryManagement()
+
+
+//var customer: Customer = Customer(name: "Vijay") // Strong reference count
+//unowned var anotherCustomer: Customer = customer
+//
+//print("customer name:", customer.name ?? "customer name")
+//print("anotherCustomer name:", anotherCustomer.name) // ?? "anotherCustomer name"
+
+//customer = nil
+//anotherCustomer = nil
+
+
+//var customer: Customer? = Customer(name: "Vijay", menu: nil)
+//var menu: Menu? = Menu(name: "Restaurant Menu", customer: nil)
+//
+//customer?.menu = menu
+//menu?.customer = customer
+//
+//print("Menu:", menu?.name, "For Customer:", menu?.customer?.name ?? "")
+//print("Customer:", customer?.name, " Menu:", customer?.menu?.name ?? "")
+
+//customer = nil
+//menu = nil

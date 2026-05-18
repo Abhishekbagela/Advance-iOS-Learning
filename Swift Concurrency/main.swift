@@ -49,7 +49,7 @@ import SwiftUI
 //gcd.backgroundQueue()
 
 
-let sbi = SBI()
+//let sbi = SBI()
 
 //MARK: Here all operation performed on main thread. so it works fine because main thread is serial.
 //sbi.deposit(amount: 100)
@@ -99,10 +99,11 @@ import Dispatch
 //}
 
 
-let c = CustomQueue()
+//let c = CustomQueue()
 //c.customQueueEx1()
 //c.serialQueue1()
-c.concurrentQueue()
+//c.concurrentQueue()
+
 
 //let source = DispatchSourceDemo()
 //source.dispatchSource()
@@ -117,5 +118,10 @@ c.concurrentQueue()
 
 //MARK: OperationQueue
 
-let op = OperationDemo()
+//let op = OperationDemo()
+//op.op1()
 //op.blockOperationQueue()
+//_ = OperationDemo2()
+//_ = CustomQueue()
+
+_ = ActorExample()

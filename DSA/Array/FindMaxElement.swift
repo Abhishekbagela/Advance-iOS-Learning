@@ -34,3 +34,113 @@ func findMax(_ elements: [Int]) -> Int {
     return max
 }
 
+/* Why - because shorting taken log n to divide the array and O(n) to merge that array and then it
+    becomes the nlogn time.
+
+ Time: O(n log n)
+ Space - O(n)
+*/
+
+func findLargestElement(_ array: [Int]) -> Int {
+    if array.isEmpty {
+        return 0
+    }
+    
+    let sorted = array.sorted()
+    return sorted[array.count-1]
+}
+
+//Time: O(n)
+//Space: O(1)
+
+func findLargestElementOptimised(_ array: [Int]) -> Int {
+    if array.isEmpty {
+        return 0
+    }
+    
+    var largetElement = array[0]
+    
+    for (i,e) in array.enumerated() {
+        if e > largetElement {
+            largetElement = e
+        }
+    }
+    
+    return largetElement
+}
+
+// Time - O(2n)
+// Space - O(1)
+
+func findSecondLargest(_ array: [Int]) -> Int {
+    if array.isEmpty {
+        return 0
+    }
+    
+    var largestElement = array[0]
+    var secondLargestElement = array[0]
+    
+    //O(n)
+    //first find largest element
+    for (i,e) in array.enumerated() {
+        if e > largestElement {
+            largestElement = e
+        }
+    }
+    
+    //O(n)
+    //then find second largest element
+    for (i,e) in array.enumerated() {
+        if e > secondLargestElement && e != largestElement {
+            secondLargestElement = e
+        }
+    }
+    
+    return secondLargestElement
+}
+
+// Time: O(n)
+// Space: O(1)
+
+func findSecondLargestOptimised(_ array: [Int]) -> Int {
+    
+    if array.isEmpty {
+        return 0
+    }
+    
+    var fLargest = array[0]
+    var sLargest = -1
+    
+    for (_,e) in array.enumerated() {
+        if e > fLargest {
+            sLargest = fLargest
+            fLargest = e
+            
+        } else if e < fLargest && e > sLargest {
+            sLargest = e
+        }
+    }
+    
+    return sLargest
+}
+
+func findSecondSmallestOptimised(_ array: [Int]) -> Int {
+    if array.isEmpty {
+        return 0
+    }
+    
+    var fSmallest = array[0]
+    var sSmallest = Int.max
+    
+    for (_,e) in array.enumerated() {
+        if e < fSmallest {
+            sSmallest = fSmallest
+            fSmallest = e
+            
+        } else if e > fSmallest && e < sSmallest {
+            sSmallest = e
+        }
+    }
+    
+    return sSmallest
+}

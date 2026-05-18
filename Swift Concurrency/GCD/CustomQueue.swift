@@ -11,6 +11,10 @@ import Dispatch
 
 class CustomQueue {
     
+    init() {
+        operationQueue()
+    }
+    
     func customQueueEx1() {
         
         let q = DispatchQueue(label: "custom.serial.queue") //, qos: .background, attributes: .concurrent
@@ -106,6 +110,63 @@ class CustomQueue {
         
 //        Thread.sleep(forTimeInterval: 1.0)
     }
+    
+    
+    func customQ() {
+        
+        let queue = DispatchQueue(label: "DispatchQueue", qos: .background)
+        queue.sync {
+            
+        }
+        
+    }
+    
+    func dispatchGroup() {
+        
+        let group = DispatchGroup()
+        let queue = DispatchQueue(label: "queue", qos: .background, attributes: .concurrent)
+        
+        group.enter()
+        queue.async {
+            //download the image
+            
+            group.leave()
+        }
+        
+        group.enter()
+        queue.async {
+            //download the pdf
+            group.leave()
+        }
+        
+        // Another
+        
+        queue.async(group: group) {
+            
+        }
+        
+        group.notify(queue: .main) {
+            // perform final operation
+        }
+    }
+    
+    
+    func operationQueue() {
+
+        let queue = OperationQueue()
+        
+        let block = BlockOperation {
+            print("BlockOperation")
+        }
+        
+        queue.addOperation(block)
+        
+//        queue.addBarrierBlock {
+//            print("addBarrierBlock")
+//        }
+        
+    }
+    
 }
 
 final class ThreadSafe_CacheManager<Key: Hashable, Value> {

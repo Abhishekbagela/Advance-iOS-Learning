@@ -29,6 +29,7 @@ import Foundation
     public init(nilLiteral: ()) {
         self = .none
     }
+    
     public init(value: T) {
         self = .value(value)
     }
@@ -67,8 +68,8 @@ import Foundation
 }
 
 
-var name: Optional<String> = nil
-name = .value("Abhishek")
+//var name: Optional<String> = nil
+//name = .value("Abhishek")
 //name = nil
 //print(name)
 
@@ -91,24 +92,54 @@ name = .value("Abhishek")
 //    print("name: \(name)")
 //}
 
-name.ifLet { name in
-    print("ifLet \(name)")
+//name.ifLet { name in
+//    print("ifLet \(name)")
+//}
+//
+//let value = name.guardLet {
+//    return
+//}
+//
+//print(value ?? "")
+
+
+
+
+
+public enum CustomOptional<T: Equatable>: ExpressibleByNilLiteral {
+    case value(T)
+    case none
+    
+    public init(nilLiteral: ()) {
+        self = .none
+    }
+    
+//    public init(_ value: Self) {
+//        self = value
+//    }
+    
+    public init(_ value: T) {
+        self = .value(value)
+    }
+    
+    public func ifLet(completion: (T) -> Void) {
+        if case .value(let t) = self {
+            completion(t)
+        }
+    }
+    
 }
 
-let value = name.guardLet {
-    return
+
+let school: CustomOptional<String> = .value("Ideal")
+print(school)
+
+let nilValue: CustomOptional<String> = nil
+print(nilValue)
+
+nilValue.ifLet { value in
+    print(value)
 }
-
-print(value ?? "")
-
-
-
-
-
-
-
-
-
 
 
 

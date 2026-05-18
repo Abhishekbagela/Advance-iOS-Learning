@@ -58,7 +58,29 @@ extension Shorting {
 
 
 
-
+extension Shorting {
+    // 2,1,7,3,9,5
+    func selectionShort3(_ array: inout [Int]) {
+        if array.isEmpty { return }
+        if array.count <= 1 { return }
+        
+        for i in 0..<array.count - 1 {
+            
+            var min = 0
+            
+            for j in i+1..<array.count {
+                if array[i] > array[j] {
+                    min = j
+                }
+            }
+            
+            let temp = array[i]
+            array[i] = array[min]
+            array[min] = temp
+        }
+    }
+    
+}
 
 
 

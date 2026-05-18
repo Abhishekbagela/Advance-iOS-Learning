@@ -49,5 +49,80 @@ class OperationDemo {
         
         op.addOperations([o1,o2,o3,o4,o5], waitUntilFinished: false)
     }
+
+    func op1() {
+        
+        let queue = OperationQueue()
+        queue.addOperation {
+//            Thread.sleep(forTimeInterval: 1_000_000_000)
+            print("Task 1")
+        }
+        
+        queue.addOperation {
+//            Thread.sleep(forTimeInterval: 1_000_000_000)
+            print("Task 2")
+        }
+    }
+        
+    
+    
+        
+}
+
+
+class OperationDemo2 {
+    
+    // GCD
+    
+    init() {
+        
+        // Serial
+//        DispatchQueue.main.async {
+//           print("")
+//        }
+//        
+//        // Concurrent
+//        DispatchQueue.global().async {
+//            
+//        }
+        
+        // Serial by default
+//        let serial = DispatchQueue(label: "custom.queue")
+//        DispatchQueue.global().async {
+//            serial.sync {
+//                print("serial.sync Thread.isMainThread", Thread.isMainThread)
+//    //            serial.sync {
+//    //                print("inside serial sync")
+//    //            }
+//                DispatchQueue.main.async {
+//                    print("Thread.isMainThread", Thread.isMainThread)
+//                    print("inside main sync")
+//                }
+//                print("serial sync")
+//            }
+//        }
+//        
+//        serial.async {
+//            print("serial async")
+//        }
+//        
+//        Thread.sleep(forTimeInterval: 1_000_000)
+        
+//        // Concurrent custom queue //, target: .main
+//        let concurrent = DispatchQueue(label: "custom.queue", attributes: .concurrent)
+//        
+//        concurrent.sync {
+//            print("concurrent sync")
+//        }
+//        
+//        concurrent.async {
+//            print("concurrent async")
+//        }
+//        
+        
+        
+    }
+    
+    
     
 }

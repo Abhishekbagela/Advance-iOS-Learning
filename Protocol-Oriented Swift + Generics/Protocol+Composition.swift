@@ -7,6 +7,21 @@
 
 import Foundation
 
+// Classic example of Protocol composition is:
+
+// MARK: Codable is a typealias of Encodable & Decodable composition
+
+//typealias Codable = Encodable & Decodable
+
+// composition is a combination of multiple protocol
+
+protocol UserName { }
+protocol UserAge { }
+
+struct User: UserName, UserAge {
+    
+}
+
 protocol Location {
     
 }
@@ -20,3 +35,6 @@ typealias CityData = Weather & Location
 class City: CityData {
     
 }
+
+
+
