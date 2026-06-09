@@ -209,17 +209,79 @@ var str = "Hello World"
 //ArrayQuestions().moveZerosToEnd(&array33)
 //print("New Array:", array33)
 
+// Union of array
+
+// Find union of two sorted array
+
+let array11 = [1,2,3,4,5,6,7]
+let array22 = [1,2,3,4]
+//print("Union:", ArrayQuestions().findUnion(array11, array22))
+
+//print("Union:", ArrayQuestions().findUnionOpti(array11, array22))
+
+
 
 // LinkedList
 
+//let intList = LinkedList<Int>()
+//
+//intList.addElementToLast(1)
+//intList.addElementToLast(2)
+//intList.addElementToLast(3)
+//intList.addElementToLast(4)
+//intList.addElementToLast(5)
+//intList.printLinkedList()
+//
+//intList.addElementToFirst(6)
+//intList.printLinkedList()
+//
+//intList.removeFirstElement()
+//intList.printLinkedList()
 
-let third = Node(data: 3, node: nil)
-let second = Node(data: 2, node: third)
-let first = Node(data: 1, node: second)
 
-let linkedList = LinkedList(node: first)
-linkedList.printLinkedList()
-linkedList.addNode(Node(data: 4))
-linkedList.printLinkedList()
+//var stringList = SinglyLinkedList<String>()
+//stringList.addElementToLast("Abhishek")
+//stringList.addElementToLast("Bagela")
+//stringList.c
+//stringList.printLinkedList()
+//stringList.removeFirstElement()
+//stringList.removeFirstElement()
+//stringList.removeFirstElement()
+//stringList.printLinkedList()
 
+//let ll = DoublyLinkedList<String>()
+////print(ll.count)
+//ll.append("heeel")
+//ll.append("Abhi")
+////print(ll.count)
+//ll.append("Bagela")
+//ll.append("Ravi")
+//ll.append("Anju")
+//ll.append("Navika")
+//print(ll.count)
 
+//ll.append("heeel")
+
+//print(ll.print)
+
+//print(ll.node(atIndex: 0).value)
+//print(ll.node(atIndex: 1).value)
+//print(ll.node(atIndex: 2).value)
+//print(ll.node(atIndex: 10))
+
+//ll.insert(value: "Deep", atIndex: 0)
+//ll.insert(value: "Vijay", atIndex: 1)
+//ll.insert(value: "Karan", atIndex: 6)
+
+//print(ll.print)
+
+//
+//ll.remove(from: 0)
+//print(ll.print)
+//ll.remove(from: 1)
+//print(ll.print)
+
+//_ = FindNumberThatAppearsOnceAndOtherTwice()
+//_ = ReverseString()
+//_ = ReverseWordsOfString()
+_ = Solution()

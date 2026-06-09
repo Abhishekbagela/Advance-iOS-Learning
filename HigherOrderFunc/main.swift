@@ -54,17 +54,24 @@ let newArray = [
 
 
 //print(arrayAdd)
+//
+//var array1 = [1,2,3,4,5]
+//let result = array1.myMap({ $0 * 2 })
+////print(result)
+//
+//var array3 = [1,2,3,4,5]
+//let result2 = array3.myFilter { element in
+//    element % 2 == 0
+//}
+////print(result2)
+//
+//array3.myForEach { element in
+//    print(element)
+//}
 
-var array1 = [1,2,3,4,5]
-let result = array1.myMap({ $0 * 2 })
-//print(result)
+var int_Array = [1,2,3,4,5]
 
-var array3 = [1,2,3,4,5]
-let result2 = array3.myFilter { element in
-    element % 2 == 0
-}
-//print(result2)
 
-array3.myForEach { element in
-    print(element)
-}
+
+
+

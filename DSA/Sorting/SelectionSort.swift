@@ -50,7 +50,7 @@ extension Shorting {
                 }
             }
             
-            array.swap(min, i)
+            array.swapAt(min, i)
         }
     }
     

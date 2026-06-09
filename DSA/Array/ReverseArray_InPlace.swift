@@ -10,11 +10,11 @@ import Foundation
 //To pointer algo.
 
 extension Array {
-    mutating func swap(_ leftIndex: Int, _ rightIndex: Int) {
-        let temp = self[leftIndex]
-        self[leftIndex] = self[rightIndex]
-        self[rightIndex] = temp
-    }
+//    mutating func swap(_ leftIndex: Int, _ rightIndex: Int) {
+//        let temp = self[leftIndex]
+//        self[leftIndex] = self[rightIndex]
+//        self[rightIndex] = temp
+//    }
 }
 
 func reverseArrayInPlace(_ elements: inout [Int]) {
@@ -22,7 +22,7 @@ func reverseArrayInPlace(_ elements: inout [Int]) {
     var right = elements.count-1 //index
     
     while left < right {
-        elements.swap(left, right)
+        elements.swapAt(left, right)
         left += 1
         right -= 1
     }

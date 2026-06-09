@@ -128,6 +128,10 @@ public enum CustomOptional<T: Equatable>: ExpressibleByNilLiteral {
         }
     }
     
+    public func guardLet(completion: (T) -> Void) {
+        guard case let .value(t) = self else { return }
+        completion(t)
+    }
 }
 
 

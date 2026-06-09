@@ -214,7 +214,7 @@ class StringBasics {
         while left < right {
             print("left: \(left), right: \(right)")
             
-            array.swap(left, right)
+            array.swapAt(left, right)
             left += 1
             right -= 1
 //            name.utf8CString.swapAt(left, right)

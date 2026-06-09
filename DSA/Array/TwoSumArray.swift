@@ -221,13 +221,14 @@ extension ArrayQuestions {
             return array
         }
         
-        let sortedArray = array.sorted()
         var map: [Int:Int] = [:]
         
-        for i in 0..<sortedArray.count {
-            let difference = target - sortedArray[i]
+        for i in 0..<array.count {
+            let difference = target - array[i]
             if let indexFound = map[difference] {
-                
+                return [indexFound, i]
+            } else {
+                map[array[i]] = i
             }
         }
         return []
@@ -253,3 +254,39 @@ extension ArrayQuestions {
 
 
 
+func reverseString(_ string: String) {
+    if string.isEmpty {
+        return
+    }
+    
+    let array = Array(string)
+    var reverseArray: [Character] = []
+    
+    for i in stride(from: array.count-1, through: 0, by: -1) {
+        reverseArray.append(array[i])
+    }
+    
+    print(String(reverseArray))
+}
+
+func twoSum11(_ array: [Int], target: Int) -> [Int] {
+    
+    if array.isEmpty || array.count < 2 {
+        return [-1,-1]
+    }
+    
+    var map: [Int:Int] = [:]
+    
+    for i in 0..<array.count {
+        
+        let reminder = target - array[i]
+        
+        if let index = map[reminder] {
+            return [index, i]
+        } else {
+            map[array[i]] = i
+        }
+    }
+    
+    return [-1,-1]
+}

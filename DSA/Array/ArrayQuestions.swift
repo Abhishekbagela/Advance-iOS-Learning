@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import OrderedCollections
 
 class ArrayQuestions {
     init() {
@@ -14,8 +15,8 @@ class ArrayQuestions {
         //        let o = removeDuplicatesUsing2Pointer(&nums)
         //        let o = removeDuplicatesUsing2PointerOptimized(&nums)
         let val = 2
-        let o = removeElement(&nums, val)
-        print(o)
+//        let o = removeElement(&nums, val)
+//        print(o)
     }
     
     // Time: O(n2), Space: O(n)
@@ -131,5 +132,68 @@ class ArrayQuestions {
       }
       
     }
-
+    
+    
+    // Brute force
+    // Time Complexity -
+    // Space Complexity -
+    
+    func findUnion(_ arr1: [Int], _ arr2: [Int]) -> [Int] {
+      var set: OrderedSet<Int> = []
+      
+      for ele in arr1 {
+          set.append(ele)
+      }
+      
+      for ele in arr2 {
+          set.append(ele)
+      }
+      
+      return Array(set)
+    }
+    
+    // Optimized
+    // Time Complexity - O(2n+2n)
+    // Space Complexity -
+    
+    
+    func findUnionOpti(_ arr1: [Int], _ arr2: [Int]) -> [Int] {
+        var union: [Int] = []
+        
+        let n1 = arr1.count
+        let n2 = arr2.count
+        var p1 = 0
+        var p2 = 0
+        
+        while (p1 < n1 && p2 < n2) {
+            if arr1[p1] <= arr2[p2] {
+                if union.count == 0 || union.last != arr1[p1] {
+                    union.append(arr1[p1])
+                }
+                p1 += 1
+            } else {
+                if union.count == 0 || union.last != arr2[p2] {
+                    union.append(arr2[p2])
+                }
+                p2 += 1
+            }
+        }
+        
+        while (p1 < n1) {
+            if union.count == 0 || union.last != arr1[p1] {
+                union.append(arr1[p1])
+            }
+            p1 += 1
+        }
+        
+        while (p2 < n2) {
+            if union.count == 0 || union.last != arr2[p2] {
+                union.append(arr2[p2])
+            }
+            p2 += 1
+        }
+        
+        return union
+    }
+    
 }

@@ -171,7 +171,7 @@ class ViewModel {
 //
 //var userVM = UserViewModel()
 
-_ = PracticeMemoryManagement()
+//_ = PracticeMemoryManagement()
 
 
 //var customer: Customer = Customer(name: "Vijay") // Strong reference count
@@ -195,3 +195,12 @@ _ = PracticeMemoryManagement()
 
 //customer = nil
 //menu = nil
+
+//let np = NamePrinter()
+//np.userName.delegate?.printName(name: "Abhijith")
+
+let manager = Manager()
+let developer = Developer()
+manager.delegate = developer
+
+manager.addition()

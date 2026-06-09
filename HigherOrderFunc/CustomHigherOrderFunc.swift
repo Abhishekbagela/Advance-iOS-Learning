@@ -52,6 +52,3 @@ extension Sequence {
 //let result2 = array3.myFilter { element in
 //    element % 2 == 0
 //}
-
-
-

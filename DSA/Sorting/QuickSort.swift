@@ -37,7 +37,7 @@ func partition(_ array: inout Array<Int>, _ s: Int, _ e: Int) -> Int {
     
     // place the pivot to there exact location
     let pivotIndex = s + count // to point the next element of all the small element
-    array.swap(s, pivotIndex)
+    array.swapAt(s, pivotIndex)
     
     var left = s
     var right = e

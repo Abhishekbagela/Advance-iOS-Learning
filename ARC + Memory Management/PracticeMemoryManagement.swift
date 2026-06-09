@@ -49,6 +49,40 @@ class NameViewModel {
     
 }
 
+//protocol
+protocol NamerDelegate: AnyObject {
+    func printName(name: String)
+}
+
+// Sender
+class UserName {
+    
+    weak var delegate: NamerDelegate?
+    
+    func printUserName(name: String) {
+        print("UserName - printUserName")
+        delegate?.printName(name: name)
+    }
+    
+}
+
+// Receiver
+class NamePrinter: NamerDelegate {
+    
+    let userName = UserName()
+    
+    init() {
+        userName.delegate = self
+    }
+    
+    func printName(name: String) {
+        print("NamePrinter - print")
+        print("Name:", name)
+    }
+}
+
+
+
 
 class PracticeMemoryManagement {
     
@@ -74,3 +108,29 @@ class PracticeMemoryManagement {
     
 }
 
+
+protocol AddTwoNumberDelegate: AnyObject {
+    func addTwoNumber(_ a: Int, _ b: Int)
+}
+
+// Receiver
+class Developer: AddTwoNumberDelegate {
+    
+    func addTwoNumber(_ a: Int, _ b: Int) {
+        print("Addition is: \(a+b)")
+    }
+    
+}
+
+// Sender
+class Manager {
+    weak var delegate: AddTwoNumberDelegate?
+        
+//    init(developer: Developer) {
+//        self.delegate = developer
+//    }
+    
+    func addition() {
+        delegate?.addTwoNumber(1, 2)
+    }
+}

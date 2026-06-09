@@ -23,7 +23,7 @@ class RemovedDuplicate {
         var newArray: [Int] = []
          
         for i in 0..<array.count {
-            if !newArray.contains(array[i]) {
+            if !newArray.contains(array[i]) { // contains - O(n)
                 newArray.append(array[i])
             } else {
                 print(array[i])
@@ -52,3 +52,5 @@ class RemovedDuplicate {
     }
     
 }
+
+
