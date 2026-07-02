@@ -12,7 +12,8 @@ import Dispatch
 class CustomQueue {
     
     init() {
-        operationQueue()
+//        operationQueue()
+        customQueueEx1()
     }
     
     func customQueueEx1() {
@@ -168,23 +169,3 @@ class CustomQueue {
     }
     
 }
-
-final class ThreadSafe_CacheManager<Key: Hashable, Value> {
-    
-    private var cache: [Key:Value] = [:]
-    private var queue = DispatchQueue(label: "queue.concurrent", attributes: .concurrent)
-    
-    func read(key: Key) -> Value? {
-        queue.sync {
-            cache[key]
-        }
-    }
-    
-    func write(key: Key, value: Value) {
-        queue.async(flags: .barrier) { [weak self] in
-            guard let self = self else { return }
-            self.cache[key] = value
-        }
-    }
-}
-

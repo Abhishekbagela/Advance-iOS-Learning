@@ -28,7 +28,6 @@ import Foundation
 18. Find largest and smallest together
 19. Check if array contains duplicates
 20. Find index of first occurrence
- 
  */
 
 class ArrayProblem20 {
@@ -67,10 +66,10 @@ class ArrayProblem20 {
             return
         }
         
-        var max = array.first ?? 0
+        var min = array.first ?? 0
         for i in 0..<array.count {
-            if max > array[i] {
-                max = array[i]
+            if min > array[i] {
+                min = array[i]
             }
         }
         
@@ -135,26 +134,50 @@ class ArrayProblem20 {
         print("twoSum end")
     }
     
-    func containsDuplicate() {
+    func findDuplicates() -> [Int] {
+
+        let array = [2,5,6,3,2,9,4,3]
+        
+        var map: [Int:Int] = [:]
+        var duplicates: [Int] = []
+        
+        for i in 0..<array.count {
+            if map.contains(where: { $0.key == array[i] }) {
+                if duplicates.contains(where: { $0 != array[i] }) {
+                    duplicates.append(array[i])
+                }
+            } else {
+                map[array[i]] = 1
+            }
+        }
+        
+        return duplicates
+    }
+    
+    func containsDuplicate() -> Bool {
         
         let array = [2,5,6,3,2,9,4,3]
         
         var map: [Int:Int] = [:]
-        var duplicate: Array<Int> = []
+//        var duplicate: Array<Int> = []
         
         for i in 0..<array.count {
-            map[array[i], default: 0] += 1
-            
-            if let freq = map[array[i]], freq == 2 {
-                duplicate.append(array[i]) // if asked to find all the duplicate
+            if map.contains(where: { $0.key == array[i] }) {
+//                map[array[i], default: 0] += 1
+                return true
+            } else {
+                map[array[i]] = 1
             }
+//            if let freq = map[array[i]], freq == 2 {
+//                duplicate.append(array[i]) // if asked to find all the duplicate
+//            }
         }
-
-        if duplicate.isEmpty {
-            print("No Duplicate")
-        } else {
-            print("Duplicate elements", duplicate)
-        }
+        return false
+//        if duplicate.isEmpty {
+//            print("No Duplicate")
+//        } else {
+//            print("Duplicate elements", duplicate)
+//        }
     }
     
     // Time - O(n2)
@@ -199,17 +222,20 @@ class ArrayProblem20 {
     }
     
     
-    func checkIfStringsAreRotationsOfEachOther2() {
+    func checkIfStringsAreRotationsOfEachOther2() -> Bool {
         let str1 = "abcd" //abcdabcd - cdab
         let str2 = "acbd"
         
-        if str1.count != str2.count { return }
+        guard str1.count != str2.count else { return false }
         
         let str = str1 + str1
         if str.contains(str2) {
             print("TRUE")
+            return true
+            
         } else {
             print("FALSE")
+            return false
         }
     }
     

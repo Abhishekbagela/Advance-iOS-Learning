@@ -284,4 +284,135 @@ let array22 = [1,2,3,4]
 //_ = FindNumberThatAppearsOnceAndOtherTwice()
 //_ = ReverseString()
 //_ = ReverseWordsOfString()
-_ = Solution()
+//_ = Solution()
+//_ = SolutionEx()
+
+//for i in 1...5 {
+//    for j in i/2...5 {
+//        print(" ", terminator: "")
+//    }
+//    print(String(repeating: "*", count: i))
+//}
+
+//enum Country {
+////    var name: String
+//    
+//    
+//    
+//    var name: String {
+//        return "Abhishek Bagela"
+//    }
+//}
+//
+//extension Country {
+//    
+//}
+
+//print(Country.self as Any)
+//print(anagram("sweet", "sweew"))
+
+
+//func anagram(_ first: String, _ second: String) -> Bool {
+//
+//    guard first.count == second.count else { return false }
+//
+//    var map: [Character:Int] = [:]
+//
+//    for char in first {
+//        if map.contains(where: { $0.key == char }) {
+//            map[char]! += 1
+//        } else {
+//            map[char] = 1
+//        }
+//    }
+//    
+//    print(map)
+//    
+//    for char in second {
+//        if map.contains(where: { $0.key == char && $0.value > 0 }) {
+//            map[char]! -= 1
+//        } else {
+//            return false
+//        }
+//    }
+//    
+//    print(map)
+//    
+//    return true
+////    for i in 0..<first.count {
+////        let index = first.index(first.startIndex, offsetBy: i)
+////        if map.contains(where: { $0.key == first[index] }) {
+////            map[first[index], default: 0] += 1
+////        } else {
+////            map[first[index]] = 1
+////        }
+////    }
+//
+////    for i in 0..<second.count {
+////        let index = second.index(second.startIndex, offsetBy: i)
+////        if map.contains(where: { $0.key == second[index] }) {
+////            map[first[index]] = -1
+////        } else {
+////            return false
+////        }
+////    }
+//    
+////    return true
+//}
+
+//print(validPalindrom("ababa"))
+//
+//func validPalindrom(_ original: String) -> Bool {
+//
+//    guard !original.isEmpty else {
+//        return false
+//    }
+//
+//    var reversed = ""
+//    for i in stride(from: original.count-1, through: 0, by: -1) {
+//        let index = original.index(original.startIndex, offsetBy: i)
+//        reversed.append(original[index])
+//    }
+//    
+//    if reversed == original {
+//        return true
+//    }
+//    
+//    return false
+////    return original == String(first.reversed())
+//}
+//reverseDic(["a":1,"b":2,"c":3])
+//
+//func reverseDic(_ dic: [String:Int]) {
+//    let reserved = Dictionary(uniqueKeysWithValues: dic.map { ($1, $0) })
+//    print(reserved)
+//}
+//
+//// array - []
+//let array001: [String] = []
+//let array002: Array<String> = []
+//let array003 = Array([""])
+//
+//// map/dic - [:]
+//let dic001: [String: Int] = [:]
+//let dic002: Dictionary<String, Int> = [:]
+//// set - ()
+//
+//let set001: Set<Int> = Set<Int>()
+//let set002: Set<Int> = []
+
+// tuple - {}
+
+
+let o = IsPalindrom()
+
+
+
+
+
+
+
+
+
+
+

@@ -7,6 +7,34 @@
 
 import Foundation
 
+
+//class Machine {
+//    let name: String
+//    let model: Int
+//    
+//    init(name: String, model: Int) {
+//        self.name = name
+//        self.model = model
+//    }
+//}
+//
+//var machines = [
+//    Machine(name: "Wending", model: 121),
+//    Machine(name: "Washing", model: 122),
+//    Machine(name: "Mixing", model: 123)
+//]
+//
+//
+//struct NewNode<T> {
+//    var data: T
+//    var next: NewNode?
+//    
+//    init(data: T, next: NewNode? = nil) {
+//        self.data = data
+//        self.next = next
+//    }
+//}
+
 final class Node<T> {
     var data: T
     var next: Node?
@@ -14,7 +42,16 @@ final class Node<T> {
     init(data: T) {
         self.data = data
     }
+    
+    init(data: T, next: Node?) {
+        self.data = data
+        self.next = next
+    }
 }
+
+// associatedtype Protocol - it is used to make any Protocol to support Generic types.
+// associatedtype Enum - It is a parameter of enum cases.
+// Difference between associatedtype and RawValue in enum -
 
 protocol LinkedListProtocol {
     associatedtype T
@@ -41,7 +78,7 @@ extension LinkedListProtocol {
 
 struct SinglyLinkedList<T>: LinkedListProtocol {
     
-    var head: Node<T>?
+    internal var head: Node<T>?
     
     mutating func addElementToFirst(_ data: T) {
         let headCopy = head
@@ -78,7 +115,7 @@ struct SinglyLinkedList<T>: LinkedListProtocol {
         return headCopy.data
     }
     
-    @discardableResult
+    @discardableResult // Note - it discard the result type them means not show warning a calling time to store the returned value
     mutating func removeLastElement() -> T? {
         //If list is empty
         if head == nil {
@@ -105,7 +142,7 @@ struct SinglyLinkedList<T>: LinkedListProtocol {
 class LLNode<T> {
     var value: T
     var previous: LLNode?
-    var next: LLNode?    
+    var next: LLNode?
     
     init(value: T) {
         self.value = value

@@ -182,128 +182,133 @@ import Foundation
 //(b as Flayer).flying()
 
 
-@objc protocol Name {
-    func name() -> String
-    @objc optional func getFullName() -> String
-}
-
-protocol Other {
-    func getType() -> String
-    func getRawType() -> String
-}
-
-extension Other {
-    func getRawType() -> String {
-        
-    }
-}
-
-class Gender: Name, Other {
-    func getType() -> String {
-        <#code#>
-    }
-    
-    func name() -> String {
-        <#code#>
-    }
-    
-    func getFullName() -> String {
-        <#code#>
-    }
-}
-
-//extension Name {
-//    func getFullName() -> String {
-//        return "default"
-//    }
+//@objc protocol Name {
+//    func name() -> String
+//    @objc optional func getFullName() -> String
 //}
-
-struct TestImpl: Other {
-    func getType() -> String {
-        
-    }
-    
-    
-}
-
-enum AlertError: Other {
-    func getType() -> String {
-        
-    }
-}
-
-//enum MyName: Name {
-//    
+//
+//protocol Other {
+//    func getType() -> String
+//    func getRawType() -> String
 //}
-
-protocol AdditionProtocol {
-    associatedtype Item
-    
-    func add(_ a: Item, _ b: Item) -> Item
-}
-
-struct DecimalNumber: AdditionProtocol {
-    typealias Item = Int
-    
-    func add(_ a: Int, _ b: Int) -> Int {
-        
-    }
-}
-
-struct FractionNumber: AdditionProtocol {
-    typealias Item = Double
-    
-    func add(_ a: Double, _ b: Double) -> Double {
-        
-    }
-}
-
-struct Strings: AdditionProtocol {
-//    typealias Item = <#type#>
-    
-//    typealias Item = String
-    
-//    func add(_ a: String, _ b: String) -> String {
+//
+//extension Other {
+//    func getRawType() -> String {
 //        
 //    }
-    
-    func add(_ a: String, _ b: String) -> String {
-        <#code#>
-    }
-}
-
-
-func addition<T>(a: inout T, b: inout T) {
-    let temp = a
-    b = a
-    a = temp
-}
-
-var a = 1
-var b = 2
-
-//addition(a: &a, b: &b)
-
-protocol Props {
+//}
+//
+//class Gender: Name, Other {
+//    func getType() -> String {
+//        <#code#>
+//    }
+//    
+//    func name() -> String {
+//        <#code#>
+//    }
+//    
+//    func getFullName() -> String {
+//        <#code#>
+//    }
+//}
+//
+////extension Name {
+////    func getFullName() -> String {
+////        return "default"
+////    }
+////}
+//
+//struct TestImpl: Other {
+//    func getType() -> String {
+//        
+//    }
+//    
+//    
+//}
+//
+//enum AlertError: Other {
+//    func getType() -> String {
+//        
+//    }
+//}
+//
+////enum MyName: Name {
+////    
+////}
+//
+//protocol AdditionProtocol {
+//    associatedtype Item
+//    
+//    func add(_ a: Item, _ b: Item) -> Item
+//}
+//
+//struct DecimalNumber: AdditionProtocol {
+//    typealias Item = Int
+//    
+//    func add(_ a: Int, _ b: Int) -> Int {
+//        
+//    }
+//}
+//
+//struct FractionNumber: AdditionProtocol {
+//    typealias Item = Double
+//    
+//    func add(_ a: Double, _ b: Double) -> Double {
+//        
+//    }
+//}
+//
+//struct Strings: AdditionProtocol {
+////    typealias Item = <#type#>
+//    
+////    typealias Item = String
+//    
+////    func add(_ a: String, _ b: String) -> String {
+////        
+////    }
+//    
+//    func add(_ a: String, _ b: String) -> String {
+//        <#code#>
+//    }
+//}
+//
+//
+//func addition<T>(a: inout T, b: inout T) {
+//    let temp = a
+//    b = a
+//    a = temp
+//}
+//
+//var a = 1
+//var b = 2
+//
+////addition(a: &a, b: &b)
+//
+//protocol Props {
+////    var name: String = ""
+//    var name: String {get set}
+//    var fullName: String { get set }
+//}
+//
+//extension Props {
+////    var name: String = ""
+//}
+//
+//class PropsImpl: Props {
+//    
 //    var name: String = ""
-    var name: String {get set}
-    var fullName: String { get set }
-}
+//
+//    var fullName: String {
+//        get {
+//            name + " surname"
+//        }
+//        set {
+//            name = newValue + " surname"
+//        }
+//    }
+//}
 
-extension Props {
-//    var name: String = ""
-}
-
-class PropsImpl: Props {
-    
-    var name: String = ""
-
-    var fullName: String {
-        get {
-            name + " surname"
-        }
-        set {
-            name = newValue + " surname"
-        }
-    }
-}
+//_ = Base()
+//_ = Child()
+//_ = Hen()
+runFly(action: Ostrich())
